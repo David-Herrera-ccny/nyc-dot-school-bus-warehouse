@@ -34,8 +34,8 @@ LEFT JOIN {{ ref('dim_bus_vendor') }} AS v
 
 LEFT JOIN {{ ref('dim_trip_profile') }} AS tp
     ON tp.run_type = COALESCE(s.run_type, 'Unknown')
-    AND tp.delay_type_raw = COALESCE(s.incident_type, 'Unknown')
-    AND tp.school_age_or_prek = COALESCE(s.school_age_or_prek, 'UNKNOWN')
+    AND tp.delay_type_raw = COALESCE(s.incident_type, 'UNKNOWN')
+    AND tp.school_age_or_prek = COALESCE(s.school_age_or_prek, 'Unknown')
     AND tp.notified_schools = COALESCE(s.notified_schools, 'Unknown')
     AND tp.notified_parents = COALESCE(s.notified_parents, 'Unknown')
     AND tp.alerted_opt = COALESCE(s.alerted_opt, 'Unknown')
